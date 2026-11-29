@@ -1,11 +1,8 @@
-// Serverless proxy running securely on Vercel
 module.exports = async (req, res) => {
-    // Only accept POST requests
     if (req.method !== 'POST') {
         return res.status(405).json({ error: 'Method not allowed' });
     }
 
-    // Securely pull key from Vercel's Environment Variables
     const apiKey = process.env.GROQ_API_KEY;
 
     if (!apiKey) {
