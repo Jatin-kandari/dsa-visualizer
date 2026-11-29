@@ -2,12 +2,11 @@ export const config = {
     runtime: 'edge',
 };
 
-// Universal candidate models on Groq (in order of priority)
-const CANDIDATE_MODELS = [
-    "llama-3.1-8b-instant",       // Universally active on 100% of Groq accounts
-    "llama-3.3-70b-versatile",
-    "llama3-8b-8192",
-    "mixtral-8x7b-32768"
+// ONLY currently supported, active production models on Groq
+const ACTIVE_MODELS = [
+    "llama-3.1-8b-instant",   // Primary: Universally available on all free accounts
+    "gemma2-9b-it",           // Backup 1: Google Gemma 2 (high speed, active)
+    "llama-3.3-70b-versatile" // Backup 2: Llama 3.3 Flagship
 ];
 
 export default async function handler(req) {
@@ -36,17 +35,18 @@ export default async function handler(req) {
         body = {};
     }
 
-    const { systemPrompt, userPrompt } = body || {};
+    const systemPrompt = body.systemPrompt || "You are a helpful DSA tutor.";
+    const userPrompt = body.userPrompt || "Hello";
 
-    let lastError = null;
+    let primaryError = null;
 
-    // Try candidate models in order until one succeeds
-    for (const model of CANDIDATE_MODELS) {
+    // Try active models in order
+    for (const model of ACTIVE_MODELS) {
         try {
             const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
                 method: "POST",
                 headers: {
-                    "Authorization": `Bearer ${apiKey}`,
+                    "Authorization": `Bearer ${apiKey.trim()}`,
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
@@ -56,7 +56,7 @@ export default async function handler(req) {
                         { role: "user", content: userPrompt }
                     ],
                     temperature: 0.3,
-                    max_tokens: 600
+                    max_tokens: 500
                 })
             });
 
@@ -71,17 +71,18 @@ export default async function handler(req) {
                     headers: { 'Content-Type': 'application/json' }
                 });
             } else {
-                lastError = data.error?.message || `Groq error on ${model}`;
-                console.warn(`Model ${model} failed, trying next... Error: ${lastError}`);
+                const errMsg = data.error?.message || `HTTP ${groqRes.status}`;
+                if (!primaryError) primaryError = `[${model}] ${errMsg}`;
+                console.warn(`Model ${model} failed: ${errMsg}`);
             }
         } catch (err) {
-            lastError = err.message;
+            if (!primaryError) primaryError = err.message;
         }
     }
 
-    // If all candidate models fail
+    // Return the primary model error so you see the real reason
     return new Response(JSON.stringify({ 
-        error: lastError || "All Groq models failed" 
+        error: primaryError || "All Groq models failed to respond." 
     }), {
         status: 500,
         headers: { 'Content-Type': 'application/json' }
