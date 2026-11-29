@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asymptote | Data Structures & Algorithms Visualizer</title>
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="bi bi-cpu-fill"></i> Asymptote
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features">Capabilities</a></li>
+            <li><a href="#complexity">Complexity Matrix</a></li>
+            <li>
+                <a href="visualizer.html" class="btn-nav">
+                    Launch Visualizer <i class="bi bi-arrow-right"></i>
+                </a>
+            </li>
+            <!-- Light/Dark Mode Switcher -->
+            <li>
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+                    <i class="bi bi-moon-stars"></i>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="bi bi-stars"></i> Powered by Open-Source Llama 3
+            </div>
+            <h1>Visualize Algorithms. <br><span class="highlight">Understand the Logic.</span></h1>
+            <p>An interactive environment for exploring data structures and algorithms, complete with real-time execution analysis, multi-language code synthesis, and automated complexity tutoring.</p>
+            <div class="hero-buttons">
+                <a href="visualizer.html" class="btn-primary">
+                    Start Visualizing Now <i class="bi bi-arrow-right"></i>
+                </a>
+                <a href="#complexity" class="btn-secondary">View Complexity Matrix</a>
+            </div>
+            <div class="hero-note">
+                <i class="bi bi-check-circle-fill"></i> 100% Free & Open-Source Cloud AI
+            </div>
+        </div>
+
+        <!-- Floating DSA Badges Graphic (from reference) -->
+        <div class="hero-visual">
+            <div class="dsa-bubble b1"><i class="bi bi-layers"></i> Stack</div>
+            <div class="dsa-bubble b2"><i class="bi bi-segmented-nav"></i> Queue</div>
+            <div class="dsa-bubble b3"><i class="bi bi-diagram-2"></i> Tree</div>
+            <div class="dsa-bubble b4"><i class="bi bi-hash"></i> Hash Table</div>
+            <div class="dsa-bubble b5"><i class="bi bi-speedometer2"></i> O(1)</div>
+            <div class="dsa-bubble b6"><i class="bi bi-arrow-left-right"></i> QuickSort</div>
+        </div>
+    </header>
+
+    <!-- Core Capabilities Section -->
+    <section id="features" class="section">
+        <div class="section-header">
+            <div class="section-tag"><i class="bi bi-grid-fill"></i> CORE CAPABILITIES</div>
+            <h2 class="section-title">Elevate Your Algorithm Mastery</h2>
+            <p class="section-subtitle">Modern engineering tools designed to turn abstract computer science into clear logic.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-meta">
+                    <div class="feature-icon"><i class="bi bi-search"></i></div>
+                    <span class="feature-number">CAPABILITY 01</span>
+                </div>
+                <h3>Step-by-Step Execution Analysis</h3>
+                <p>Pause any algorithm mid-execution to receive a clear, accessible explanation of the underlying rationale behind each comparison, swap, or pointer adjustment.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-meta">
+                    <div class="feature-icon"><i class="bi bi-chat-left-dots"></i></div>
+                    <span class="feature-number">CAPABILITY 02</span>
+                </div>
+                <h3>Interactive Complexity Tutor</h3>
+                <p>Consult the contextual assistant to examine asymptotic notation, worst-case runtime behavior, recursion trees, and memory allocation trade-offs.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-meta">
+                    <div class="feature-icon"><i class="bi bi-code-slash"></i></div>
+                    <span class="feature-number">CAPABILITY 03</span>
+                </div>
+                <h3>Multi-Language Code Synthesis</h3>
+                <p>Generate well-documented, production-ready implementations of the active algorithm in Python, C++, Java, or Rust with a single action.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complexity Comparison Section -->
+    <section id="complexity" class="section">
+        <div class="section-header">
+            <div class="section-tag"><i class="bi bi-table"></i> ASYMPTOTIC MATRIX</div>
+            <h2 class="section-title">Algorithm Complexity Comparison</h2>
+            <p class="section-subtitle">Evaluate asymptotic time and space complexities across foundational sorting and searching algorithms.</p>
+        </div>
+        
+        <div class="table-container">
+            <table class="complexity-table">
+                <thead>
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Category</th>
+                        <th>Best Time</th>
+                        <th>Average Time</th>
+                        <th>Worst Time</th>
+                        <th>Space Complexity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Bubble Sort</strong></td>
+                        <td>Sorting</td>
+                        <td><span class="badge good">O(n)</span></td>
+                        <td><span class="badge bad">O(n²)</span></td>
+                        <td><span class="badge bad">O(n²)</span></td>
+                        <td><span class="badge excellent">O(1)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Selection Sort</strong></td>
+                        <td>Sorting</td>
+                        <td><span class="badge bad">O(n²)</span></td>
+                        <td><span class="badge bad">O(n²)</span></td>
+                        <td><span class="badge bad">O(n²)</span></td>
+                        <td><span class="badge excellent">O(1)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Insertion Sort</strong></td>
+                        <td>Sorting</td>
+                        <td><span class="badge good">O(n)</span></td>
+                        <td><span class="badge bad">O(n²)</span></td>
+                        <td><span class="badge bad">O(n²)</span></td>
+                        <td><span class="badge excellent">O(1)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Merge Sort</strong></td>
+                        <td>Sorting</td>
+                        <td><span class="badge fair">O(n log n)</span></td>
+                        <td><span class="badge fair">O(n log n)</span></td>
+                        <td><span class="badge fair">O(n log n)</span></td>
+                        <td><span class="badge good">O(n)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quick Sort</strong></td>
+                        <td>Sorting</td>
+                        <td><span class="badge fair">O(n log n)</span></td>
+                        <td><span class="badge fair">O(n log n)</span></td>
+                        <td><span class="badge bad">O(n²)</span></td>
+                        <td><span class="badge excellent">O(log n)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Linear Search</strong></td>
+                        <td>Searching</td>
+                        <td><span class="badge excellent">O(1)</span></td>
+                        <td><span class="badge good">O(n)</span></td>
+                        <td><span class="badge good">O(n)</span></td>
+                        <td><span class="badge excellent">O(1)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Binary Search</strong></td>
+                        <td>Searching</td>
+                        <td><span class="badge excellent">O(1)</span></td>
+                        <td><span class="badge excellent">O(log n)</span></td>
+                        <td><span class="badge excellent">O(log n)</span></td>
+                        <td><span class="badge excellent">O(1)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <!-- Still Have Questions Section (From Reference) -->
+    <section class="section">
+        <div class="contact-card">
+            <div class="contact-icon">
+                <i class="bi bi-envelope-fill"></i>
+            </div>
+            <h2>Still have questions?</h2>
+            <p>Our team is ready to help you with any additional questions you might have.</p>
+            <button id="open-contact-modal" class="btn-primary">
+                <i class="bi bi-envelope"></i> Contact Us
+            </button>
+        </div>
+    </section>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="bi bi-chat-left-text"></i> Contact Us</h3>
+                <button id="close-contact-modal" class="btn-close" aria-label="Close modal">&times;</button>
+            </div>
+           
+           <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+   
+    <input type="hidden" name="apikey" value="0b4243bb-dc51-4564-8156-87a7617f79c8">
+               
+                <input type="hidden" name="_subject" value="New Asymptote DSA Query!">
+                <input type="hidden" name="_template" value="table">
+
+                <div class="form-group">
+                    <label for="contact-name">Your Name</label>
+                    <input type="text" id="contact-name" name="name" required placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-email">Your Email</label>
+                    <input type="email" id="contact-email" name="email" required placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-message">Your Question or Query</label>
+                    <textarea id="contact-message" name="message" rows="4" required placeholder="Ask about algorithms, complexities, or report a bug..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary btn-block">
+                    Send Message <i class="bi bi-send-fill"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Developed on Linux Mint XFCE &bull; Built with Vanilla JavaScript and Open-Source Llama 3</p>
+    </footer>
+
+    <!-- Theme Toggle Logic -->
+    <!-- JavaScript Handling: Modal, AJAX Form Submission, and Theme Toggle -->
+    <script>
+        // 1. Contact Modal Toggle
+        const contactModal = document.getElementById('contact-modal');
+        const openBtn = document.getElementById('open-contact-modal');
+        const closeBtn = document.getElementById('close-contact-modal');
+
+        openBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            contactModal.classList.add('active');
+        });
+        
+        closeBtn.addEventListener('click', () => contactModal.classList.remove('active'));
+        
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) contactModal.classList.remove('active');
+        });
+
+        // 2. Background Form Submission (Prevents Redirect & Resets Modal)
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault(); // Stop the browser from redirecting to a new page
+
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = 'Sending... <i class="bi bi-hourglass-split"></i>';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(contactForm);
+
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    // Show success state on the button briefly
+                    submitBtn.innerHTML = 'Message Sent! <i class="bi bi-check-circle-fill"></i>';
+                    
+                    // Reset form fields and close the modal after 1 second
+                    setTimeout(() => {
+                        contactForm.reset();
+                        contactModal.classList.remove('active');
+                        submitBtn.innerHTML = originalBtnText;
+                        submitBtn.disabled = false;
+                    }, 1000);
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch (error) {
+                submitBtn.innerHTML = 'Error. Try Again <i class="bi bi-exclamation-circle"></i>';
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalBtnText;
+                    submitBtn.disabled = false;
+                }, 2500);
+            }
+        });
+
+        // 3. Light/Dark Theme Toggle Logic
+        const themeBtn = document.getElementById('theme-toggle');
+        const icon = themeBtn.querySelector('i');
+        const currentTheme = localStorage.getItem('asymptote-theme') || 'light';
+
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        updateIcon(currentTheme);
+
+        themeBtn.addEventListener('click', () => {
+            const activeTheme = document.documentElement.getAttribute('data-theme');
+            const nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', nextTheme);
+            localStorage.setItem('asymptote-theme', nextTheme);
+            updateIcon(nextTheme);
+        });
+
+        function updateIcon(theme) {
+            icon.className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
+        }
+    </script>
+</body>
+</html>

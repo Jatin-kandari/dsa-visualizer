@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizer Workspace | Asymptote</title>
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="visualizer-body">
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html" class="logo-link"><i class="bi bi-cpu-fill"></i> Asymptote</a>
+            <span class="workspace-badge">Lab Environment</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="bi bi-house"></i> Home</a></li>
+            <li><a href="index.html#complexity"><i class="bi bi-table"></i> Complexity Matrix</a></li>
+            <li>
+                <button id="api-key-btn" class="btn-api" title="Configure Groq Llama 3 API Key">
+                    <i class="bi bi-key-fill"></i> <span id="api-status-text">API Key</span>
+                </button>
+            </li>
+            <li>
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+                    <i class="bi bi-moon-stars"></i>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Visualizer Grid Layout -->
+    <div class="visualizer-layout">
+        
+        <!-- Left: Workspace (Controls, Canvas, and Dry-Run Inspector) -->
+        <main class="main-workspace">
+            
+            <!-- Dynamic Controls Bar -->
+            <div class="controls-bar">
+                <div class="control-group">
+                    <label for="algo-select"><i class="bi bi-diagram-3-fill"></i> Algorithm / Structure</label>
+                    <select id="algo-select">
+                        <optgroup label="Custom Code Sandbox">
+                            <option value="custom_code">Custom Code / Algorithm Tracer</option>
+                        </optgroup>
+                        <optgroup label="Arrays & Sorting">
+                            <option value="bubble" selected>Bubble Sort</option>
+                            <option value="selection">Selection Sort</option>
+                            <option value="insertion">Insertion Sort</option>
+                            <option value="quick">Quick Sort</option>
+                            <option value="merge">Merge Sort</option>
+                        </optgroup>
+                        <optgroup label="Searching">
+                            <option value="binary">Binary Search</option>
+                            <option value="linear">Linear Search</option>
+                        </optgroup>
+                        <optgroup label="Linked Lists(searching)">
+                            <option value="singly_ll">Singly Linked List</option>
+                            <option value="doubly_ll">Doubly Linked List</option>
+                            <option value="circular_ll">Circular Linked List</option>
+                        </optgroup>
+                        <optgroup label="Trees & Hierarchies">
+                            <option value="bst">Binary Search Tree (searching)</option>
+                        </optgroup>
+                        <optgroup label="Greedy, DP & Graph Suite">
+                            <option value="dijkstra">Dijkstra's Shortest Path</option>
+                            <option value="bellman_ford">Bellman-Ford Shortest Path</option>
+                            <option value="prims">Prim's Minimum Spanning Tree (MST)</option>
+                            <option value="kruskal">Kruskal's MST (Disjoint Set Union)</option>
+                            <option value="job_sequencing">Job Sequencing with Deadlines</option>
+                        </optgroup>
+			<optgroup label="Stacks & Queues (All Variants)">
+    <option value="stack">Stack (LIFO / Top Pointer)</option>
+    <option value="queue_linear">Linear Queue (FIFO / Front-Rear)</option>
+    <option value="queue_circular">Circular Queue (enqueue)</option>
+    <option value="queue_deque">Double-Ended Queue (enqueue)</option>
+</optgroup>
+                    </select>
+                </div>
+
+                <!-- Contextual Target Input -->
+                <div class="control-group" id="input-target-group" style="display: none;">
+                    <label for="custom-input-val" id="input-target-label"><i class="bi bi-crosshair"></i> Target / Key</label>
+                    <input type="number" id="custom-input-val" placeholder="Val" style="width: 75px;">
+                </div>
+
+                <div class="control-group" id="size-slider-group">
+                    <label for="array-size"><i class="bi bi-bar-chart-steps"></i> Size (<span id="size-val">16</span>)</label>
+                    <input type="range" id="array-size" min="6" max="32" value="16">
+                </div>
+
+                <div class="control-group">
+                    <label for="speed-slider"><i class="bi bi-speedometer2"></i> Speed</label>
+                    <input type="range" id="speed-slider" min="10" max="800" value="300">
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-generate" title="Generate New Dataset"><i class="bi bi-shuffle"></i> Reset / New</button>
+                    <button id="btn-step" title="Execute Single Step"><i class="bi bi-skip-end-fill"></i> Step</button>
+                    <button id="btn-run" class="btn-primary"><i class="bi bi-play-fill"></i> Run</button>
+                </div>
+            </div>
+
+            <!-- Custom Code Input Drawer (Active when "Custom Code Sandbox" is selected) -->
+            <div id="custom-code-panel" class="custom-code-box" style="display: none;">
+                <div class="code-box-header">
+                    <span><i class="bi bi-terminal-fill"></i> Paste Any Custom Algorithm (Python, C++, or JavaScript)</span>
+                    <button id="btn-run-custom" class="btn-primary btn-sm"><i class="bi bi-play-circle"></i> Trace & Visualize</button>
+                </div>
+                <textarea id="custom-code-input" rows="4" placeholder="// Paste custom code or logic here...
+def my_algo(arr):
+    for i in range(len(arr)):
+        if arr[i] > 25:
+            arr[i] = arr[i] * 2"></textarea>
+            </div>
+
+            <!-- Visualization Canvas -->
+            <div class="canvas-wrapper">
+                <div class="canvas-stats">
+                    <span><i class="bi bi-stopwatch"></i> Status: <strong id="stat-status">Idle</strong></span>
+                    <span><i class="bi bi-arrow-left-right"></i> Operations: <strong id="stat-ops">0</strong></span>
+                    <span><i class="bi bi-clock-history"></i> Theoretical Time: <strong id="stat-complexity" class="badge-tag">O(n²)</strong></span>
+                    <span><i class="bi bi-hdd-network"></i> Space: <strong id="stat-space" class="badge-tag">O(1)</strong></span>
+                </div>
+                
+                <!-- Dynamic Content Container -->
+                <div id="visualizer-canvas" class="canvas-container">
+                    <!-- Dynamic Bars, SVG Linked Trees, or Graph Matrix renders here -->
+                </div>
+            </div>
+
+            <!-- Historical Dry-Run Inspector & Trace Table -->
+            <div class="dryrun-panel">
+                <div class="dryrun-header">
+                    <div class="dryrun-title">
+                        <i class="bi bi-cpu"></i> Execution Trace & Full Historical Dry-Run
+                    </div>
+                   <div class="dryrun-actions">
+    <button id="btn-clear-trace" class="btn-secondary btn-sm" title="Clear step history"><i class="bi bi-trash"></i> Clear Log</button>
+    <button id="btn-ai-explain-step" class="btn-ai-action" disabled>
+        <i class="bi bi-stars"></i> Explain Step with Llama 3
+    </button>
+    <!-- Add this button -->
+    <button id="btn-fullscreen-dryrun" class="btn-secondary btn-sm" title="Toggle Fullscreen">
+        <i class="bi bi-arrows-fullscreen"></i>
+    </button>
+</div>
+                </div>
+
+                <div class="dryrun-body">
+                    <!-- Current Live Variable Watcher -->
+                    <div class="dryrun-active-state">
+                        <div class="dryrun-instruction">
+                            <span class="sub-heading">CURRENT MICRO-INSTRUCTION:</span>
+                            <p id="step-description">Ready. Choose an algorithm or structure and press 'Run' or 'Step'.</p>
+                        </div>
+                        <div class="variables-grid">
+                            <span class="sub-heading">LIVE WATCH VARIABLES:</span>
+                            <div id="variables-container" class="variables-chips">
+                                <span class="var-empty">No active execution state</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full Step-by-Step History Log Table -->
+                    <div class="dryrun-history-wrapper">
+                        <span class="sub-heading">FULL STEP-BY-STEP EXECUTION TRACE TABLE:</span>
+                        <div class="trace-table-scroll">
+                            <table class="trace-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 55px;">Step</th>
+                                        <th style="width: 130px;">Action</th>
+                                        <th>Instruction / Rationale</th>
+                                        <th>Variable State Snapshot</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="trace-table-body">
+                                    <tr>
+                                        <td colspan="4" class="empty-trace">No steps executed yet. Click 'Step' or 'Run' to begin trace recording.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Step Response Box -->
+            <div id="ai-step-explanation" class="ai-step-panel" style="display: none;">
+                <div class="ai-step-header">
+                    <span><i class="bi bi-robot"></i> Llama 3 Algorithmic Rationale</span>
+                    <button id="btn-close-step-ai" class="btn-close-sm">&times;</button>
+                </div>
+                <div id="ai-step-content" class="ai-step-body">
+                    Synthesizing algorithmic rationale...
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Right: AI Assistant Sidebar (Tutor & Code Synthesis) -->
+        <aside class="ai-sidebar">
+            <div class="sidebar-tabs">
+                <button class="tab-btn active" data-tab="tutor">
+                    <i class="bi bi-chat-left-dots"></i> AI Complexity Tutor
+                </button>
+                <button class="tab-btn" data-tab="code">
+                    <i class="bi bi-code-slash"></i> Code Synthesis
+                </button>
+            </div>
+
+            <!-- Tab 1: AI Complexity Tutor -->
+            <div id="tab-tutor" class="sidebar-content tab-pane active">
+ <div class="panel-top-bar">
+        <span class="panel-top-title"><i class="bi bi-robot"></i> Llama 3 Tutor</span>
+        <button id="btn-fullscreen-tutor" class="btn-icon-subtle" title="Toggle Fullscreen" type="button">
+            <i class="bi bi-arrows-fullscreen"></i>
+        </button>
+    </div>
+                <div class="tutor-chips">
+                    <button type="button" class="chip-btn" data-query="Explain the best, average, and worst-case time complexity of this algorithm.">Complexity Proof?</button>
+                    <button type="button" class="chip-btn" data-query="Why is this algorithm in-place or not in-place? Explain memory bounds.">Space Trade-offs?</button>
+                    <button type="button" class="chip-btn" data-query="How does this compare to its closest alternative algorithm?">Compare Alternatives?</button>
+                    <button type="button" class="chip-btn" data-query="Give me an interview-level edge case for this algorithm or structure.">Interview Edge Cases?</button>
+                </div>
+
+                <div id="chat-log" class="chat-log">
+                    <div class="chat-msg ai">
+                        <i class="bi bi-robot"></i> <strong>Llama 3 Assistant:</strong>
+                        <p>Welcome! I'm synchronized with your visualizer. Choose any algorithm—from sorting to linked lists, connected BSTs, Dijkstra, Prim's, Kruskal's, or custom user code—and ask me anything!</p>
+                    </div>
+                </div>
+
+                <form id="tutor-form" class="chat-input-bar">
+                    <input type="text" id="tutor-input" placeholder="Ask about this algorithm's logic..." required autocomplete="off">
+                    <button type="submit" id="btn-send-chat" class="btn-primary"><i class="bi bi-send-fill"></i></button>
+                </form>
+            </div>
+
+            <!-- Tab 2: Code Synthesis -->
+            <div id="tab-code" class="sidebar-content tab-pane">
+                <div class="code-controls">
+                    <label for="lang-select"></i> Language:</label>
+                    <select id="lang-select">
+                        <option value="python">Python</option>
+                        <option value="cpp">C++</option>
+                        <option value="java">Java</option>
+                        <option value="rust">Rust</option>
+                    </select>
+                    <button id="btn-generate-code" class="btn-primary btn-sm">
+                        <i class="bi bi-magic"></i> Generate Code
+                    </button>
+<button id="btn-fullscreen-code" class="btn-secondary btn-sm" title="Toggle Fullscreen" type="button" style="margin-left: auto;">
+            <i class="bi bi-arrows-fullscreen"></i>
+        </button>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span id="code-lang-label">PYTHON</span>
+                        <button id="btn-copy-code" class="btn-copy" title="Copy code"><i class="bi bi-clipboard"></i> Copy</button>
+                    </div>
+                    <pre><code id="code-output">// Select an algorithm and language, then click 'Generate Code' to synthesize verified, clean production code.</code></pre>
+                </div>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- API Key Configuration Modal -->
+    <div id="api-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="bi bi-key-fill"></i> Groq Llama 3 API Key</h3>
+                <button id="close-api-modal" class="btn-close">&times;</button>
+            </div>
+            <p class="modal-subtext">Your API key is saved locally in your browser's <code>localStorage</code>. It is never transmitted anywhere except directly to Groq's open-source endpoint.</p>
+            
+            <div class="form-group" style="margin-top: 1rem;">
+                <label for="groq-api-key">Groq API Key (starts with <code>gsk_...</code>)</label>
+                <input type="password" id="groq-api-key" placeholder="gsk_xxxxxxxxxxxxxxxxxxxx">
+            </div>
+
+            <div class="modal-actions">
+                <button id="btn-save-key" class="btn-primary btn-block">Save API Key</button>
+                <a href="https://console.groq.com/keys" target="_blank" class="api-help-link">
+                    Get a free Groq API key <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
